@@ -1,0 +1,82 @@
+{
+  "controls": false,
+  "appearance": {
+    "background": "transparent",
+    "grid": false,
+    "theme": "light"
+  },
+  "scenes": [
+    {
+      "id": "request",
+      "title": "La solicitud viaja a la API",
+      "nodes": [
+        {
+          "id": "client",
+          "x": 215,
+          "y": 195,
+          "label": "Cliente",
+          "detail": "Pide un dato",
+          "icon": "terminal",
+          "color": "#a6bfff"
+        },
+        {
+          "id": "api",
+          "x": 685,
+          "y": 195,
+          "label": "API",
+          "detail": "Devuelve el resultado",
+          "icon": "server",
+          "color": "#88f4cc"
+        }
+      ],
+      "cues": [
+        {
+          "from": "client",
+          "to": "api",
+          "duration": 2.6,
+          "bend": -45,
+          "packet": "GET",
+          "title": "Solicitud",
+          "caption": "El cliente solicita un dato a la API."
+        }
+      ]
+    },
+    {
+      "id": "response",
+      "title": "La API responde al cliente",
+      "nodes": [
+        {
+          "id": "client",
+          "x": 215,
+          "y": 195,
+          "label": "Cliente",
+          "detail": "Pide un dato",
+          "icon": "terminal",
+          "color": "#a6bfff"
+        },
+        {
+          "id": "api",
+          "x": 685,
+          "y": 195,
+          "label": "API",
+          "detail": "Devuelve el resultado",
+          "icon": "server",
+          "color": "#88f4cc"
+        }
+      ],
+      "cues": [
+        {
+          "from": "api",
+          "to": "client",
+          "duration": 2.6,
+          "bend": 45,
+          "packet": "200 OK",
+          "title": "Respuesta",
+          "caption": "La API devuelve el resultado y el ciclo se repite."
+        }
+      ]
+    }
+  ],
+  "autoPlay": false,
+  "seamless": false
+}

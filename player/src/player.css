@@ -1,0 +1,78 @@
+.scene-player, .scene-player * { box-sizing: border-box; }
+.scene-player {
+  position: relative;
+  color: var(--trazo-ink);
+  background: var(--trazo-background, transparent);
+  --trazo-ink: #182a31;
+  --trazo-muted: #405c64;
+  --trazo-line: #a3b5b9;
+  --trazo-control: #f2f6f7;
+  --trazo-hover: #e2ecee;
+  --trazo-selected: #d5efe5;
+  --trazo-accent: #155948;
+  --trazo-focus: #287a67;
+  --trazo-present: #fff;
+  font: 16px system-ui, sans-serif;
+  max-width: 1320px;
+  margin: auto;
+  padding: clamp(16px, 3.3vw, 48px);
+}
+.scene-player[data-theme="dark"] {
+  color-scheme: dark;
+  --trazo-ink: #edf9f5;
+  --trazo-muted: #bdd0d4;
+  --trazo-line: #54717b;
+  --trazo-control: #142831;
+  --trazo-hover: #1c3943;
+  --trazo-selected: #223b35;
+  --trazo-accent: #a9f1d7;
+  --trazo-focus: #a1f7d8;
+  --trazo-present: #091419;
+}
+.scene-player .player-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 18px; }
+.scene-player .scene-title { margin: 0; font-size: clamp(27px, 4vw, 55px); letter-spacing: -.045em; line-height: 1.1; }
+.scene-player .player-header p { color: var(--trazo-muted); margin: 9px 0 17px; line-height: 1.45; }
+.scene-player button, .scene-player select {
+  font: inherit; color: inherit; background: var(--trazo-control); border: 1px solid var(--trazo-line);
+  border-radius: 8px; min-height: 42px; padding: 8px 12px; cursor: pointer;
+}
+.scene-player button:hover, .scene-player select:hover { background: var(--trazo-hover); }
+.scene-player :focus-visible { outline: 2px solid var(--trazo-focus); outline-offset: 2px; }
+.scene-player .scene-tabs, .scene-player .steps { display: flex; gap: 8px; flex-wrap: wrap; }
+.scene-player .scene-tabs { margin-bottom: 14px; }
+.scene-player button[aria-current] { background: var(--trazo-selected); border-color: var(--trazo-accent); color: var(--trazo-accent); }
+.scene-player .frame { border: 1px solid var(--trazo-line); border-radius: 15px; overflow: hidden; background: transparent; }
+.scene-player .stage-wrap { background: var(--trazo-stage, transparent); animation: trazo-reveal 450ms ease-out both; }
+.scene-player .grid-dot { fill: var(--trazo-line); opacity: .55; }
+.scene-player .stage-svg { display: block; width: 100%; max-height: 52vh; }
+.scene-player .route, .scene-player .trail { fill: none; stroke-linecap: round; }
+.scene-player .route { stroke: #597479; stroke-width: 2; stroke-dasharray: 4 7; }
+.scene-player .trail { stroke-width: 3; }
+.scene-player .node-shadow { fill: #0a171e; stroke: #30454b; }
+.scene-player .node-face { fill: #172d36; stroke: #54707a; stroke-width: 1.3; transition: stroke 230ms, fill 230ms; }
+.scene-player .node.active .node-face { stroke: var(--node-color); fill: #1c3a40; stroke-width: 2; }
+.scene-player .stage-svg text { text-anchor: middle; }
+.scene-player .node-label { fill: #f2fafa; font-size: 18px; font-weight: 680; }
+.scene-player .node-detail { fill: #c1d7dd; font-size: 12px; }
+.scene-player .packet rect { filter: drop-shadow(0 0 8px #9affdc5c); }
+.scene-player .packet text { fill: #0b1e22; font-size: 13px; font-weight: 760; }
+.scene-player .caption { min-height: 115px; padding: 14px 22px 18px; border-top: 1px solid var(--trazo-line); }
+.scene-player .caption-copy { animation: trazo-reveal var(--caption-transition, .35s) ease-out both; }
+.scene-player .caption strong { color: var(--trazo-accent); font-size: clamp(16px, 2vw, 23px); }
+.scene-player .caption p { font-size: clamp(16px, 2vw, 23px); margin: 5px 0 0; line-height: 1.35; }
+.scene-player .transport { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; padding: 14px 0; }
+.scene-player .play { background: #9bf1d3; border-color: #9bf1d3; color: #0b2720; font-weight: 700; }
+.scene-player .play:hover { background: #c6fae8; }
+.scene-player .timeline { flex: 1 1 110px; min-width: 85px; display: flex; }
+.scene-player .timeline input { width: 100%; }
+.scene-player input { accent-color: #9bf1d3; }
+.scene-player .time { white-space: nowrap; font: 13px ui-monospace, monospace; }
+.scene-player .continuous { display: flex; gap: 6px; align-items: center; font-size: 14px; }
+.scene-player .steps button { font-size: 14px; }
+.scene-player:fullscreen, .scene-player.presenting { max-width: none; width: 100%; height: 100%; overflow: auto; background: var(--trazo-present); }
+.scene-player.presenting { position: fixed; inset: 0; z-index: 100; }
+.scene-player:fullscreen .stage-svg, .scene-player.presenting .stage-svg { max-height: 57vh; }
+.scene-player .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@keyframes trazo-reveal { from { opacity: .25; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .scene-player .stage-wrap, .scene-player .caption-copy { animation: none; } .scene-player .node-face { transition: none; } }
+@media (max-width: 600px) { .scene-player .player-header { flex-wrap: wrap; gap: 0; margin-bottom: 12px; } .scene-player .node-detail { display: none; } }

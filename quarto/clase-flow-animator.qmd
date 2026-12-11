@@ -1,0 +1,19 @@
+---
+title: "Flujos de datos"
+lang: es
+format:
+  html:
+    embed-resources: true
+    theme: ruta-theme.scss
+    minimal: true
+---
+
+## Dos flujos animados
+
+Sigue la solicitud a un agente y compara una consulta que llega a la base de datos con una que se resuelve en caché.
+
+{{< flow-animator escenas.json >}}
+
+## Animación en bucle
+
+{{< flow-animator escenas-bucle.json >}}
