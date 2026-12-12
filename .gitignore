@@ -2,6 +2,10 @@
 node_modules/
 /player/dist/
 /player/flow-animator.html
+/player/public/quarto-preview.html
 /quarto/.quarto/
 /quarto/clase-flow-animator.html
 /quarto/clase-flow-animator_files/
+
+.venv/
+__pycache__/

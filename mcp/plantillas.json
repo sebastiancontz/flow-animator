@@ -1,0 +1,67 @@
+{
+  "solicitud": {
+    "uso": "Explicar una petición y su respuesta en una página HTML.",
+    "argumentos": {
+      "controls": true,
+      "scenes": [{
+        "id": "consulta",
+        "title": "¿Dónde está mi pedido?",
+        "nodes": [
+          {"id": "app", "label": "Aplicación", "icon": "message", "shape": "icon"},
+          {"id": "api", "label": "API", "icon": "server", "shape": "icon"}
+        ],
+        "cues": [
+          {"from": "app", "to": "api", "title": "Consultar el pedido", "concept": "Consulta", "packet": "ID 42", "bend": -60, "caption": "La aplicación envía el número del pedido."},
+          {"from": "api", "to": "app", "title": "Mostrar el estado", "concept": "Respuesta", "packet": "En ruta", "bend": 60, "caption": "La aplicación muestra el estado devuelto por la API."}
+        ]
+      }]
+    }
+  },
+  "comparacion": {
+    "uso": "Comparar dos recorridos con una tabla progresiva y una operación local.",
+    "argumentos": {
+      "scenes": [{
+        "id": "cache",
+        "title": "¿Qué cambia en la segunda consulta?",
+        "nodes": [
+          {"id": "api", "label": "API", "shape": "icon", "icon": "server"},
+          {"id": "cache", "label": "Caché", "shape": "icon", "icon": "bolt"},
+          {"id": "db", "label": "Catálogo", "shape": "database"}
+        ],
+        "table": {
+          "title": "Fuente del precio", "columns": ["Consulta", "Fuente"], "anchor": "cache", "progressive": true,
+          "rows": [{"id": "primera", "cells": ["Primera", "Catálogo"]}, {"id": "segunda", "cells": ["Segunda", "Caché"]}]
+        },
+        "cues": [
+          {"from": "api", "to": "cache", "title": "Buscar el precio", "concept": "Consulta", "packet": "ID 42"},
+          {"from": "cache", "to": "db", "title": "Consultar el catálogo", "concept": "Origen", "packet": "ID 42"},
+          {"from": "db", "to": "cache", "title": "Recibir el precio", "concept": "Precio", "packet": "$120", "tableRow": "primera", "duration": 4, "transition": {"hold": 1.4}},
+          {"focus": "cache", "title": "Guardar una copia", "concept": "Copia", "caption": "La caché conserva el precio para la siguiente consulta."},
+          {"from": "cache", "to": "api", "title": "Devolver el precio", "concept": "Respuesta", "packet": "$120"},
+          {"from": "api", "to": "cache", "title": "Repetir la búsqueda", "concept": "Repetición", "packet": "ID 42"},
+          {"from": "cache", "to": "api", "title": "Usar la copia", "concept": "Acierto", "packet": "$120", "tableRow": "segunda", "duration": 4, "transition": {"hold": 1.4}}
+        ]
+      }]
+    }
+  },
+  "diapositiva": {
+    "uso": "Mostrar en bucle una transformación de datos en RevealJS.",
+    "argumentos": {
+      "controls": false, "caption": false, "compact": true,
+      "scenes": [{
+        "id": "resumen",
+        "title": "El informe recibe el total de ventas",
+        "nodes": [
+          {"id": "ventas", "label": "Ventas", "shape": "database"},
+          {"id": "calculo", "label": "Agregación", "icon": "cpu", "shape": "icon"},
+          {"id": "informe", "label": "Informe", "icon": "document", "shape": "icon"}
+        ],
+        "cues": [
+          {"from": "ventas", "to": "calculo", "title": "Leer las ventas", "concept": "Lectura", "packet": "12 ventas", "caption": "Se leen las ventas de hoy."},
+          {"focus": "calculo", "title": "Sumar los importes", "concept": "Suma", "caption": "Se suman los importes de las doce ventas."},
+          {"from": "calculo", "to": "informe", "title": "Enviar el total", "concept": "Total", "packet": "$960", "caption": "El informe recibe la suma diaria."}
+        ]
+      }]
+    }
+  }
+}

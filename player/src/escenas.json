@@ -1,36 +1,51 @@
-{"controls":true,"appearance":{"background":"transparent","grid":false,"theme":"light"},"scenes":[
+{"controls": true, "appearance": {"background": "transparent", "grid": true, "stageBackground": "linear-gradient(155deg, #fcfefd, #f0f7f7)"},"scenes":[
   {
     "id": "agente",
     "title": "Una solicitud a un agente",
     "objective": "Sigue una consulta desde el usuario hasta la herramienta y de vuelta.",
     "nodes": [
-      {"id": "user", "x": 150, "y": 255, "label": "Usuario", "detail": "Pregunta por su pedido", "icon": "user", "color": "#a6bfff"},
-      {"id": "agent", "x": 450, "y": 130, "label": "Agente", "detail": "Decide qué acción tomar", "icon": "agent", "color": "#88f4cc"},
-      {"id": "tool", "x": 750, "y": 255, "label": "Herramienta", "detail": "Consulta el pedido", "icon": "data", "color": "#ffd589"}
+      {"id": "user", "x": 145, "y": 205, "label": "Usuario", "detail": "Pregunta por su pedido", "icon": "user", "color": "#8ab6d4", "shape": "icon"},
+      {"id": "agent", "x": 450, "y": 135, "label": "Agente", "detail": "Decide qué acción tomar", "icon": "agent", "color": "#79c3af"},
+      {"id": "tool", "x": 755, "y": 205, "label": "Herramienta", "detail": "Consulta el pedido", "icon": "workflow", "color": "#e3bd88", "shape": "icon"}
     ],
     "cues": [
-      {"from": "user", "to": "agent", "duration": 3.6, "bend": -56, "packet": "Consulta", "title": "El usuario hace una pregunta", "caption": "«¿Dónde está mi pedido?» La pregunta llega al agente.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "out"}, "actions": [{"node": "user", "kind": "send", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "agent", "kind": "receive", "at": 2.68, "duration": 1.24, "strength": 1.2}]},
-      {"from": "agent", "to": "tool", "duration": 3.8, "bend": -56, "packet": "Llamada", "title": "El agente invoca la herramienta", "caption": "El agente envía el identificador del pedido a la herramienta.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "smooth"}, "actions": [{"node": "agent", "kind": "think", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "tool", "kind": "receive", "at": 2.88, "duration": 1.24, "strength": 1.2}]},
-      {"from": "tool", "to": "agent", "duration": 3.6, "bend": 46, "packet": "Estado", "title": "La herramienta devuelve el estado", "caption": "La herramienta informa que el pedido está en camino.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "out"}, "actions": [{"node": "tool", "kind": "think", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "agent", "kind": "receive", "at": 2.68, "duration": 1.24, "strength": 1.2}]},
-      {"from": "agent", "to": "user", "duration": 3.8, "bend": 46, "packet": "Respuesta", "title": "El agente responde al usuario", "caption": "El agente convierte el resultado en una respuesta clara.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "smooth"}, "actions": [{"node": "agent", "kind": "send", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "user", "kind": "flash", "at": 2.88, "duration": 1.24, "strength": 1.2}]}
+      {"from": "user", "to": "agent", "duration": 3.6, "bend": -56, "packet": "Consulta", "title": "Preguntar por el pedido", "caption": "«¿Dónde está mi pedido?» La pregunta llega al agente.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "out"}, "actions": [{"node": "user", "kind": "send", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "agent", "kind": "receive", "at": 2.68, "duration": 1.24, "strength": 1.2}], "concept": "Pregunta"},
+      {"from": "agent", "to": "tool", "duration": 3.8, "bend": -56, "packet": "Llamada", "title": "Consultar la herramienta", "caption": "El agente envía el identificador del pedido a la herramienta.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "smooth"}, "actions": [{"node": "agent", "kind": "think", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "tool", "kind": "receive", "at": 2.88, "duration": 1.24, "strength": 1.2}], "concept": "Llamada"},
+      {"from": "tool", "to": "agent", "duration": 3.6, "bend": 46, "packet": "Estado", "title": "Recibir el estado", "caption": "La herramienta informa que el pedido está en camino.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "out"}, "actions": [{"node": "tool", "kind": "think", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "agent", "kind": "receive", "at": 2.68, "duration": 1.24, "strength": 1.2}], "concept": "Estado"},
+      {"from": "agent", "to": "user", "duration": 3.8, "bend": 46, "packet": "Respuesta", "title": "Responder al usuario", "caption": "El agente convierte el resultado en una respuesta clara.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "smooth"}, "actions": [{"node": "agent", "kind": "send", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "user", "kind": "flash", "at": 2.88, "duration": 1.24, "strength": 1.2}], "concept": "Respuesta"}
     ]
   },
   {
     "id": "cache",
     "title": "La caché evita repetir trabajo",
     "objective": "Compara una consulta que llega a la base de datos con otra que se resuelve en caché.",
+    "table": {
+      "title": "Consultas del producto",
+      "x": 267,
+      "y": 23,
+      "width": 366,
+      "height": 142,
+      "anchor": "cache",
+      "progressive": true,
+      "columns": ["Consulta", "Caché", "Fuente"],
+      "rows": [
+        {"id": "first", "cells": ["Primera", "Vacía", "Base de datos"]},
+        {"id": "repeat", "cells": ["Repetida", "Con copia", "Caché"]}
+      ]
+    },
     "nodes": [
-      {"id": "api", "x": 150, "y": 255, "label": "API", "detail": "Recibe las consultas", "icon": "agent", "color": "#a6bfff"},
-      {"id": "cache", "x": 450, "y": 130, "label": "Caché", "detail": "Guarda resultados recientes", "icon": "cache", "color": "#88f4cc"},
-      {"id": "db", "x": 750, "y": 255, "label": "Base de datos", "detail": "Fuente del dato", "icon": "data", "color": "#ffd589"}
+      {"id": "api", "x": 145, "y": 232, "label": "API", "detail": "Recibe las consultas", "icon": "workflow", "color": "#8ab6d4", "shape": "icon"},
+      {"id": "cache", "x": 450, "y": 213, "label": "Caché", "detail": "Conserva una copia", "icon": "cache", "color": "#79c3af", "shape": "icon"},
+      {"id": "db", "x": 745, "y": 232, "label": "Base de datos", "detail": "Fuente del dato", "icon": "data", "color": "#e3bd88", "shape": "database"}
     ],
     "cues": [
-      {"from": "api", "to": "cache", "duration": 3.4, "bend": -56, "packet": "Buscar", "title": "Primera consulta a la caché", "caption": "La API busca el producto en caché. Todavía no hay una copia.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "out"}, "actions": [{"node": "api", "kind": "send", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "cache", "kind": "receive", "at": 2.48, "duration": 1.24, "strength": 1.2}]},
-      {"from": "cache", "to": "db", "duration": 3.8, "bend": -56, "packet": "Sin copia", "title": "La consulta llega a la base de datos", "caption": "Como la caché está vacía, la búsqueda continúa hasta la fuente del dato.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "smooth"}, "actions": [{"node": "cache", "kind": "think", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "db", "kind": "receive", "at": 2.88, "duration": 1.24, "strength": 1.2}]},
-      {"from": "db", "to": "cache", "duration": 3.5, "bend": 46, "packet": "Producto", "title": "El resultado queda en caché", "caption": "La base devuelve el producto y la caché conserva una copia.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "out"}, "actions": [{"node": "db", "kind": "think", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "cache", "kind": "receive", "at": 2.58, "duration": 1.24, "strength": 1.2}]},
-      {"from": "cache", "to": "api", "duration": 3.3, "bend": 46, "packet": "Respuesta", "title": "La API recibe el primer resultado", "caption": "La API ya puede responder a la primera consulta.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "smooth"}, "actions": [{"node": "cache", "kind": "send", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "api", "kind": "receive", "at": 2.38, "duration": 1.24, "strength": 1.2}]},
-      {"from": "api", "to": "cache", "duration": 3.2, "bend": -56, "packet": "Repetir", "title": "Llega la misma consulta", "caption": "La API vuelve a buscar el mismo producto en caché.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "out"}, "actions": [{"node": "api", "kind": "send", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "cache", "kind": "receive", "at": 2.28, "duration": 1.24, "strength": 1.2}]},
-      {"from": "cache", "to": "api", "duration": 3.5, "bend": 46, "packet": "Encontrado", "title": "Esta vez basta la caché", "caption": "La copia permite responder sin consultar de nuevo la base de datos.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "smooth"}, "actions": [{"node": "cache", "kind": "send", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "api", "kind": "flash", "at": 2.58, "duration": 1.24, "strength": 1.2}]}
+      {"from": "api", "to": "cache", "duration": 3.4, "bend": -56, "packet": "Buscar", "title": "Buscar en caché", "caption": "La API busca el producto en caché. Todavía no hay una copia.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "out"}, "actions": [{"node": "api", "kind": "send", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "cache", "kind": "receive", "at": 2.48, "duration": 1.24, "strength": 1.2}], "concept": "Búsqueda"},
+      {"from": "cache", "to": "db", "duration": 4.15, "bend": -56, "packet": "Sin copia", "title": "Consultar la base de datos", "caption": "Como la caché está vacía, la búsqueda continúa hasta la fuente del dato.", "transition": {"lead": 0.36, "hold": 1.25, "crossfade": 0.45, "easing": "smooth"}, "actions": [{"node": "cache", "kind": "think", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "db", "kind": "receive", "at": 2.88, "duration": 1.24, "strength": 1.2}], "concept": "Consulta"},
+      {"from": "db", "to": "cache", "duration": 3.5, "bend": 46, "packet": "Producto", "title": "Recuperar el producto", "caption": "La base devuelve el producto a la caché.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "out"}, "actions": [{"node": "db", "kind": "think", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "cache", "kind": "receive", "at": 2.58, "duration": 1.24, "strength": 1.2}], "concept": "Resultado"},
+      {"focus": "cache", "duration": 2.6, "title": "Guardar una copia", "caption": "La caché guarda el producto para responder a la próxima consulta.", "actions": [{"node": "cache", "kind": "think", "duration": 1.5}], "concept": "Copia", "tableRow": "first"},
+      {"from": "cache", "to": "api", "duration": 3.3, "bend": 46, "packet": "Respuesta", "title": "Responder a la API", "caption": "La API ya puede responder a la primera consulta.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "smooth"}, "actions": [{"node": "cache", "kind": "send", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "api", "kind": "receive", "at": 2.38, "duration": 1.24, "strength": 1.2}], "concept": "Respuesta"},
+      {"from": "api", "to": "cache", "duration": 3.2, "bend": -56, "packet": "Repetir", "title": "Repetir la consulta", "caption": "La API vuelve a buscar el mismo producto en caché.", "transition": {"lead": 0.3, "hold": 0.82, "crossfade": 0.45, "easing": "out"}, "actions": [{"node": "api", "kind": "send", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "cache", "kind": "receive", "at": 2.28, "duration": 1.24, "strength": 1.2}], "concept": "Repetición"},
+      {"from": "cache", "to": "api", "duration": 4.25, "bend": 46, "packet": "Encontrado", "title": "Responder desde la caché", "caption": "La copia permite responder sin consultar de nuevo la base de datos.", "transition": {"lead": 0.38, "hold": 1.35, "crossfade": 0.45, "easing": "smooth"}, "actions": [{"node": "cache", "kind": "send", "at": 0, "duration": 1.2, "strength": 1.15}, {"node": "api", "kind": "flash", "at": 2.58, "duration": 1.24, "strength": 1.2}], "tableRow": "repeat", "concept": "Acierto"}
     ]
   }
 ]}

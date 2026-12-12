@@ -21,6 +21,15 @@ local function trazo_vivo(args, kwargs)
   if heading < 1 or heading > 6 or heading % 1 ~= 0 then
     error("Flow Animator: heading debe ser un entero entre 1 y 6.")
   end
+  local flags = ""
+  for _, name in ipairs({"compact", "caption"}) do
+    local value = kwargs[name] and pandoc.utils.stringify(kwargs[name]) or ""
+    if value ~= "" and value ~= "true" and value ~= "false" then
+      error("Flow Animator: " .. name .. " debe ser true o false.")
+    end
+    if value ~= "" then flags = flags .. string.format(' data-%s="%s"', name, value) end
+  end
+
   quarto.doc.add_html_dependency({
     name = "flow-animator",
     version = "0.1.0",
@@ -31,8 +40,8 @@ local function trazo_vivo(args, kwargs)
   })
 
   local markup = string.format(
-    '<div data-flow-animator data-heading="%d"><script type="application/json">%s</script></div>',
-    heading, json
+    '<div data-flow-animator data-heading="%d"%s><script type="application/json">%s</script></div>',
+    heading, flags, json
   )
   return pandoc.RawBlock("html", markup)
 end
