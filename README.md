@@ -1,10 +1,28 @@
 # Flow Animator
 
-Escenas SVG animadas para explicar flujos de datos. Los archivos JSON guardan el contenido de las clases. El código que convierte esos datos en animación vive en `player/`. La integración con Quarto vive en `quarto/`.
+Escenas SVG animadas para explicar flujos de datos. Los archivos JSON guardan el contenido de las clases. El código que convierte esos datos en animación vive en `player/`. La extensión de Quarto vive en `_extensions/flow-animator/` y la clase de ejemplo, en `quarto/`.
+
+## Instalar la extensión
+
+Desde la carpeta de tu proyecto Quarto:
+
+```sh
+quarto add sebastiancontz/flow-animator
+```
+
+Quarto copia la extensión en `_extensions/sebastiancontz/flow-animator/`. Sube esa carpeta al control de versiones junto con tu proyecto: así el proyecto se renderiza también donde no está instalado Flow Animator, por ejemplo en GitHub Actions.
+
+Para fijar una versión, agrega una etiqueta del repositorio, por ejemplo `quarto add sebastiancontz/flow-animator@v0.2.0`. Para pasar a una versión más nueva:
+
+```sh
+quarto update extension sebastiancontz/flow-animator
+```
+
+Si antes copiaste la extensión a mano en `_extensions/flow-animator/`, borra esa copia al instalar con `quarto add`; con dos copias, Quarto avisa que el nombre `flow-animator` es ambiguo.
 
 ## Usar la extensión en una clase
 
-Copia `quarto/_extensions/flow-animator` a `_extensions/` de tu proyecto Quarto. Guarda el JSON junto al documento y agrega el shortcode donde quieras reproducir la escena:
+Guarda el JSON junto al documento y agrega el shortcode donde quieras reproducir la escena:
 
 ```markdown
 {{< flow-animator escenas.json >}}
@@ -18,6 +36,8 @@ Usa `format: html` y, si vas a compartir un solo archivo HTML, agrega `embed-res
 cd quarto
 quarto render clase-flow-animator.qmd --to html
 ```
+
+El `_quarto.yml` de la raíz existe para que la clase de ejemplo encuentre la extensión en `_extensions/`.
 
 La extensión se entrega con los recursos compilados. El docente que escribe el JSON y renderiza la clase solo necesita Quarto.
 
@@ -191,4 +211,4 @@ Consulta el [manual para asistentes con MCP](mcp/MANUAL.md) para ver el flujo de
 
 ## Licencia
 
-Flow Animator se distribuye con [licencia MIT](LICENSE). La extensión de Quarto incluye una copia en `quarto/_extensions/flow-animator/LICENSE`, que viaja con cada instalación. React y React DOM (MIT) e iconos Lucide (ISC) mantienen sus propias licencias; sus avisos completos están en `quarto/_extensions/flow-animator/THIRD-PARTY.txt`.
+Flow Animator se distribuye con [licencia MIT](LICENSE). La extensión de Quarto incluye una copia en `_extensions/flow-animator/LICENSE`, que viaja con cada instalación. React y React DOM (MIT) e iconos Lucide (ISC) mantienen sus propias licencias; sus avisos completos están en `_extensions/flow-animator/THIRD-PARTY.txt`.

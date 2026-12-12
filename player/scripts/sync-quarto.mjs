@@ -2,7 +2,7 @@ import { copyFile, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const root = new URL('../', import.meta.url);
-const extension = new URL('../../quarto/_extensions/flow-animator/', import.meta.url);
+const extension = new URL('../../_extensions/flow-animator/', import.meta.url);
 const licenses = await Promise.all(['lucide-react', 'react', 'react-dom'].map(
   async name => name + '\n' + await readFile(new URL('node_modules/' + name + '/LICENSE', root), 'utf8'),
 ));

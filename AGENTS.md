@@ -6,7 +6,8 @@ Flow Animator reproduce escenas SVG definidas en JSON para explicar flujos de da
 
 - `player/src/ScenePlayer.jsx` contiene el reproductor. Sus estilos e iconos viven en `player/src/player.css` y `player/src/icons.js`.
 - `player/src/main.jsx` inicia la demo con `player/src/escenas.json`. `player/src/widget.jsx` inicia los reproductores incrustados. Ambas entradas comparten `player/src/mount.jsx`.
-- `quarto/_extensions/flow-animator/flow-animator.lua` implementa el shortcode `{{< flow-animator escenas.json >}}`. Las rutas relativas se resuelven desde el documento Quarto. `quarto/clase-flow-animator.qmd` usa `quarto/escenas.json` y `quarto/escenas-bucle.json`.
+- La extensión vive en `_extensions/flow-animator/`, en la raíz, porque `quarto add sebastiancontz/flow-animator` solo la busca ahí. El `_quarto.yml` de la raíz permite que `quarto/clase-flow-animator.qmd` la use; no la vuelvas a mover dentro de `quarto/`.
+- `_extensions/flow-animator/flow-animator.lua` implementa el shortcode `{{< flow-animator escenas.json >}}`. Las rutas relativas se resuelven desde el documento Quarto. `quarto/clase-flow-animator.qmd` usa `quarto/escenas.json` y `quarto/escenas-bucle.json`.
 - Si el cambio afecta al widget distribuido con Quarto, actualiza el código fuente y ejecuta `npm run sync:quarto` desde `player/`. El comando regenera `flow-animator.js`, `flow-animator.css` y `THIRD-PARTY.txt` en la extensión.
 - `mcp/server.py` expone la herramienta FastMCP que genera el JSON del reproductor. El entorno Python es independiente y se instala con `uv sync --project mcp --locked` desde la raíz.
 

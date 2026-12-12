@@ -1,0 +1,6 @@
+# Proyecto mínimo para la página de ejemplo: así quarto/clase-flow-animator.qmd usa la
+# extensión de _extensions/ en la raíz, que es donde la busca `quarto add`.
+project:
+  type: default
+  render:
+    - quarto/clase-flow-animator.qmd
